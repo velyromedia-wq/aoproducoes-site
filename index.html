@@ -170,6 +170,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:900px){.team .wrap{grid-template-columns:1fr}.team-art{min-height:460px}}
 @media(max-width:520px){.team-art{min-height:380px}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1456487246301664');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1456487246301664&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -524,6 +530,8 @@ const EMAIL_ENDPOINT = 'https://api.web3forms.com/submit';
 const W3F_KEY = '9066a034-dbf6-4977-a4af-fb90cde98ddd';
 const wa = txt => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('.wa-link').forEach(a => { a.href = wa('Olá, AO Produções! Quero um orçamento para um evento.'); a.target = '_blank'; a.rel = 'noopener'; });
+const track = (ev, p) => { if (window.fbq) fbq('track', ev, p || {}); };
+document.querySelectorAll('.wa-link').forEach(a => a.addEventListener('click', () => track('Contact', { content_name: 'Botão WhatsApp' })));
 
 // Menu do celular
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
@@ -540,6 +548,7 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   const msg = [`Olá, AO Produções! Sou ${nome} e quero um orçamento.`, v('fFone') && `Contato: ${v('fFone')}`, `Evento: ${v('fTipo')}`, `Data: ${data}`, v('fPessoas') && `Pessoas: ${v('fPessoas')}`, v('fLocal') && `Local: ${v('fLocal')}`, v('fPrecisa') && `Preciso de: ${v('fPrecisa')}`].filter(Boolean).join('\n');
   // 1) WhatsApp abre na hora (antes de qualquer espera, para o navegador não bloquear)
   window.open(wa(msg), '_blank', 'noopener');
+  track('Lead', { content_name: 'Formulário de orçamento', content_category: v('fTipo') });
   // 2) Cópia do pedido vai para o e-mail da AO
   const note = document.getElementById('formNote');
   note.textContent = 'Enviando seu pedido...';
